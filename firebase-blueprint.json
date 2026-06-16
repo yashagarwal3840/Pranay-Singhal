@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user account and their cumulative stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "totalWastePrevented": { "type": "number" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "totalWastePrevented"]
+    },
+    "PantryItem": {
+      "title": "PantryItem",
+      "description": "An item kept in the user's physical pantry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "addedDate": { "type": "string", "format": "date-time" },
+        "expiryDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["fresh", "expiring", "expired"] },
+        "percentageLeft": { "type": "number" },
+        "price": { "type": "number" }
+      },
+      "required": ["id", "name", "category", "quantity", "unit", "addedDate", "expiryDate", "status", "percentageLeft"]
+    },
+    "ShoppingItem": {
+      "title": "ShoppingItem",
+      "description": "An item on the user's grocery shopping checklist",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "quantity": { "type": "string" },
+        "category": { "type": "string" },
+        "fromPantryDepletion": { "type": "boolean" },
+        "price": { "type": "number" }
+      },
+      "required": ["id", "name", "checked", "quantity", "category"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store the primary user profile details and savings"
+    },
+    "/users/{userId}/pantry/{pantryId}": {
+      "schema": "PantryItem",
+      "description": "The user's tracked physical food ingredients in their pantry"
+    },
+    "/users/{userId}/shopping/{shoppingId}": {
+      "schema": "ShoppingItem",
+      "description": "The user's shopping list checklist"
+    }
+  }
+}

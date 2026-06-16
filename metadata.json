@@ -1,0 +1,11 @@
+{
+  "name": "SmartPantry AI",
+  "description": "An elegant kitchen companion for smart food inventory tracking, fast expiry alerts, grocery checklist planning, and budget optimization.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
